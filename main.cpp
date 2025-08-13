@@ -93,40 +93,44 @@ void drawShape(GLuint& VAO, GLuint& shaderProgram) {
 
 }
 
+GLFWwindow* createWindow(int width, int height, const char* title) {
+
+	//Specify glfw version
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+	
+	// Create a window object 
+	GLFWwindow* window = glfwCreateWindow(width, height, title, NULL, NULL);
+
+	glfwMakeContextCurrent(window);
+
+	// Load GLAD so it configures OpenGL
+	if (!gladLoadGL()){
+		std::cout << "Failed to initialize glad" << std::endl;
+		glfwDestroyWindow(window);
+		glfwTerminate();
+		return nullptr;
+	}
+
+	// Specify the viewport of OpenGL in the Window
+	glViewport(0, 0, width, height);
+
+
+	return window;
+	
+}
+
 int main() {
 
 
 	// Glfw initialization
 	glfwInit();
 
-	//Specify glfw version
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
-
 	// Specify that were only using modern core functions
 	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
-
-	// Create a GLFWwindow object to fit full screen
-	//GLFWwindow* window = glfwCreateWindow(640, 480, "Physics Sim", glfwGetPrimaryMonitor(), NULL);
-
-	// Smaller window object
-	GLFWwindow* window = glfwCreateWindow(640, 480, "Physics Simulator", NULL, NULL);
-	
-	// Error handling in case window is not created
-	if (window == NULL){
-		std::cout << "Failed to create GLFW window" << std::endl;
-		glfwTerminate();
-		return -1;
-	}
-
-	// Introduce the window in context
-	glfwMakeContextCurrent(window);
-
-	//Load Glad and specify viewport (from x = 0, y = 0 to x = 800, y = 800)
-	gladLoadGL();
-	glViewport(0, 0, 800, 800);
-
+	// Window initialization
+	GLFWwindow* window = glfwCreateWindow(800, 800, "Physixs simulator", NULL, NULL);
 	
 	// Compile Shaders
 	GLuint shaderProgram = createShaderProgram(vertexShaderSource, fragmentShaderSource);
